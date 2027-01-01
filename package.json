@@ -25,7 +25,7 @@
     "prepublishOnly": "rm -fr ./dist && vite build",
     "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "pack-next": "yarn version --prerelease --no-git-tag-version && yarn && yarn run prepublishOnly && yarn pack",
-    "pack-clean": "find . -maxdepth 1 -type f -name 'single-scripture-rcl-*.tgz' -print -delete",
+    "pack-clean": "find . -maxdepth 1 -type f -name 'bible-reference-rcl-*.tgz' -print -delete",
     "publish:final": "yarn && yarn run prepublishOnly && yarn publish && yarn run pack-clean",
     "publish:beta": "yarn && yarn run prepublishOnly && yarn publish --tag beta"
   },
