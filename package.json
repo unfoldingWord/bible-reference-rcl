@@ -1,6 +1,6 @@
 {
   "name": "bible-reference-rcl",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "main": "dist/index.cjs.js",
   "module": "dist/index.es.js",
   "repository": {
@@ -23,7 +23,11 @@
     "deploy": "gh-pages -d styleguide",
     "build:vite": "vite build --debug",
     "prepublishOnly": "rm -fr ./dist && vite build",
-    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0"
+    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "pack-next": "yarn version --prerelease --no-git-tag-version && yarn && yarn run prepublishOnly && yarn pack",
+    "pack-clean": "find . -maxdepth 1 -type f -name 'single-scripture-rcl-*.tgz' -print -delete",
+    "publish:final": "yarn && yarn run prepublishOnly && yarn publish && yarn run pack-clean",
+    "publish:beta": "yarn && yarn run prepublishOnly && yarn publish --tag beta"
   },
   "peerDependencies": {
     "prop-types": "^15.x",

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import {
   Autocomplete,
   createFilterOptions,
@@ -75,6 +75,32 @@ function applyStylesToInput(params, styles) {
   return params;
 }
 
+/**
+ * create the Popper component used to show the drop down
+ * @param {string|undefined} usePopperWidth - optional width to use for the drop down
+ * @return {function} Popper component
+ */
+function createPopper(usePopperWidth) {
+  function PopperMy(props) {
+    const style = { ...props.style };
+    if (usePopperWidth) {
+      // use popper width setting passed as property
+      style.width = usePopperWidth;
+    } else if (typeof style.width === "number") {
+      // add width for vertical scrollbar, since some browsers will truncate width to accommodate scrollbar when it is shown
+      style.width =
+        Math.round(style.width * defaultPopperWidthMultiplier) + "px";
+    }
+    return <Popper {...props} placement="bottom-start" style={style} />;
+  }
+
+  PopperMy.propTypes = {
+    style: PropTypes.object,
+  };
+
+  return PopperMy;
+}
+
 export function ReferenceSelector({
     id,
     style = {},
@@ -115,20 +141,8 @@ export function ReferenceSelector({
     }
   }, [initial, options]);
 
-  function PopperMy(props) {
-    const popperProps = { ...props };
-    popperProps["placement"] = "bottom-start";
-    const width = popperProps.style?.width; // get current width (from parent)
-    if (usePopperWidth) {
-      // use popper width setting passed as property
-      popperProps.style.width = usePopperWidth;
-    } else if (typeof width === "number") {
-      // add width for vertical scrollbar, since some browsers will truncate width to accommodate scrollbar when it is shown
-      popperProps.style.width =
-        Math.round(width * defaultPopperWidthMultiplier) + "px";
-    }
-    return <Popper {...popperProps} />;
-  }
+  // must keep the same identity between renders, otherwise React remounts the open drop down on every render
+  const PopperMy = useMemo(() => createPopper(usePopperWidth), [usePopperWidth]);
 
   /**
    * send text to external matcher to see if it matchers additional patterns
