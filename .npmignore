@@ -13,3 +13,4 @@
 ./scripts/
 ./makeNoticeList.py
 ./noticeList.txt
+/*.tgz

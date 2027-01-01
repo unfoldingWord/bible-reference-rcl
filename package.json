@@ -1,6 +1,6 @@
 {
   "name": "bible-reference-rcl",
-  "version": "1.4.2-beta.1",
+  "version": "1.4.2",
   "main": "dist/index.cjs.js",
   "module": "dist/index.es.js",
   "repository": {
